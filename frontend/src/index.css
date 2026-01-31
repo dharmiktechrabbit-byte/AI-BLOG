@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-200;
+  }
+
+  body {
+    @apply bg-white text-dark-800 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-dark-900 text-white hover:bg-dark-800 focus:ring-dark-500;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-100 text-dark-900 hover:bg-dark-200 focus:ring-dark-300;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 border border-dark-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-dark-900 focus:border-transparent transition-all;
+  }
+
+  .card {
+    @apply bg-white border border-dark-100 rounded-xl shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-400;
+}
+
+/* Editor styles */
+.blog-editor {
+  min-height: 400px;
+}
+
+.blog-editor p {
+  @apply mb-4;
+}
+
+.blog-editor h2 {
+  @apply text-2xl font-bold mb-3 mt-6;
+}
+
+.blog-editor h3 {
+  @apply text-xl font-semibold mb-2 mt-4;
+}
+
+.blog-editor ul, .blog-editor ol {
+  @apply ml-6 mb-4;
+}
+
+.blog-editor ul {
+  @apply list-disc;
+}
+
+.blog-editor ol {
+  @apply list-decimal;
+}
+
+.blog-editor a {
+  @apply text-blue-600 hover:underline;
+}
+
+/* Loading animation */
+.loader {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #0d1117;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Fade in animation */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Slide up animation */
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
